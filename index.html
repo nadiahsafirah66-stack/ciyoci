@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yoshiiipi birthdayayay ✨</title>
+
+  <!-- Font hangat & mudah dibaca (ada fallback otomatis jika sedang offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       BAGIAN WARNA & TEMA (Boleh kamu ubah warnanya sesuka hati!)
+       ========================================================================= */
+    :root {
+      /* Warna langit malam hangat */
+      --bg-deep: #0b1026;
+      --bg-mid: #161c3d;
+      --bg-warm: #2a2045;
+
+      /* Warna kartu kaca hangat */
+      --card-bg: rgba(24, 29, 58, 0.74);
+      --card-border: rgba(255, 224, 178, 0.22);
+      --card-shadow: 0 22px 55px rgba(4, 7, 22, 0.52);
+
+      /* Warna aksen utama (emas bintang, peach hangat, pink lembut) */
+      --accent-gold: #ffd479;
+      --accent-peach: #ffab80;
+      --accent-rose: #ff99b8;
+      --accent-lavender: #c2b8ff;
+
+      /* Warna teks */
+      --text-main: #fff7ed;
+      --text-soft: #e2d8f0;
+      --text-muted: #b8aed1;
+
+      /* Warna kertas polaroid */
+      --polaroid-paper: #fffaf0;
+      --polaroid-ink: #382e42;
+
+      /* Sudut membulat */
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --radius-pill: 999px;
+
+      /* Font */
+      --font-display: 'Fredoka', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-hand: 'Caveat', 'Segoe Script', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background:
+        radial-gradient(ellipse 75% 55% at 18% 12%, rgba(255, 176, 128, 0.16), transparent 60%),
+        radial-gradient(ellipse 65% 50% at 85% 22%, rgba(255, 153, 184, 0.14), transparent 60%),
+        radial-gradient(ellipse 70% 55% at 50% 88%, rgba(167, 159, 255, 0.16), transparent 62%),
+        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 48%, var(--bg-warm) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    body.lock-scroll {
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       KANVAS BINTANG & KONFETI (DI BELAKANG & DEPAN LAYAR)
+       ========================================================================= */
+    #stars-canvas,
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #stars-canvas {
+      z-index: 0;
+    }
+
+    #confetti-canvas {
+      z-index: 1200;
+    }
+
+    /* Cahaya nebula lembut yang bergerak pelan */
+    .nebula-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.34;
+      pointer-events: none;
+      z-index: 0;
+      animation: driftOrb 16s ease-in-out infinite alternate;
+    }
+
+    .nebula-orb.one {
+      width: 340px;
+      height: 340px;
+      background: #ffab80;
+      top: -90px;
+      left: -70px;
+    }
+
+    .nebula-orb.two {
+      width: 380px;
+      height: 380px;
+      background: #ff99b8;
+      bottom: 8%;
+      right: -110px;
+      animation-delay: -6s;
+    }
+
+    .nebula-orb.three {
+      width: 280px;
+      height: 280px;
+      background: #9f92ff;
+      top: 44%;
+      left: -100px;
+      animation-delay: -11s;
+    }
+
+    @keyframes driftOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(28px, -22px) scale(1.08); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
+      50%      { transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 1.5deg)); }
+    }
+
+    @keyframes twinklePulse {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50%      { opacity: 1; transform: scale(1.12); }
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes popIn {
+      0%   { opacity: 0; transform: translateY(18px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       FITUR 1: LAYAR PEMBUKA (OPENING SCREEN) DENGAN POLAROID
+       ========================================================================= */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      background:
+        radial-gradient(ellipse 75% 60% at 50% 25%, rgba(255, 198, 138, 0.2), transparent 62%),
+        radial-gradient(ellipse 65% 55% at 20% 80%, rgba(255, 153, 184, 0.16), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 85% 75%, rgba(162, 155, 254, 0.18), transparent 60%),
+        linear-gradient(165deg, #090d22 0%, #151a3a 52%, #281e42 100%);
+      transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s ease;
+      overflow-y: auto;
+    }
+
+    #intro-screen.is-hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-stage {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 16px;
+    }
+
+    /* Polaroid dekoratif di layar pembuka */
+    .intro-polaroids {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 24px;
+      min-height: 205px;
+    }
+
+    .intro-mini-polaroid {
+      position: relative;
+      width: 146px;
+      background: var(--polaroid-paper);
+      padding: 8px 8px 26px;
+      border-radius: 10px;
+      box-shadow: 0 18px 36px rgba(3, 5, 18, 0.55);
+      transform: rotate(var(--r, 0deg));
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: floatSlow var(--dur, 5.5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      flex-shrink: 0;
+    }
+
+    .intro-mini-polaroid:nth-child(1) { --r: -11deg; --dur: 5.2s; --delay: -0.5s; margin-right: -20px; z-index: 1; }
+    .intro-mini-polaroid:nth-child(2) { --r: 5deg;   --dur: 6.1s; --delay: -1.4s; margin-top: -18px; z-index: 3; width: 162px; }
+    .intro-mini-polaroid:nth-child(3) { --r: -4deg;  --dur: 5.7s; --delay: -2.2s; margin-left: -20px; z-index: 2; }
+    .intro-mini-polaroid:nth-child(4) { --r: 10deg;  --dur: 6.4s; --delay: -0.9s; margin-left: -22px; margin-top: 12px; z-index: 1; }
+
+    .intro-mini-polaroid:hover {
+      z-index: 10;
+      transform: scale(1.08) rotate(0deg) translateY(-6px);
+      box-shadow: 0 24px 44px rgba(255, 200, 130, 0.28);
+    }
+
+    .intro-mini-polaroid .tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(var(--tr, -2deg));
+      width: 48px;
+      height: 16px;
+      background: rgba(255, 219, 148, 0.72);
+      border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .intro-mini-polaroid img,
+    .intro-mini-polaroid .img-fallback {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      background: #141933;
+    }
+
+    .intro-mini-polaroid img.fit-contain {
+      object-fit: contain;
+    }
+
+    .intro-mini-polaroid .mini-cap {
+      font-family: var(--font-hand);
+      color: var(--polaroid-ink);
+      font-size: 0.96rem;
+      line-height: 1.1;
+      margin-top: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .intro-card {
+      position: relative;
+      z-index: 5;
+      max-width: 540px;
+      width: 100%;
+      padding: 28px 26px 30px;
+      border-radius: var(--radius-lg);
+      background: rgba(22, 27, 56, 0.72);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--card-shadow);
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 212, 121, 0.14);
+      border: 1px solid rgba(255, 212, 121, 0.34);
+      color: var(--accent-gold);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+    }
+
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 5vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.18;
+      background: linear-gradient(120deg, #fff5e1 10%, #ffd479 48%, #ffb299 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .intro-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-soft);
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #241935;
+      background: linear-gradient(135deg, #ffe29a 0%, #ffbe88 52%, #ffa8c1 100%);
+      box-shadow: 0 12px 30px rgba(255, 178, 128, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 16px 36px rgba(255, 178, 128, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      filter: brightness(1.03);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .intro-hint {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Hiasan planet & bulan mengambang */
+    .deco-planet {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.92;
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    .deco-moon-intro {
+      top: 10px;
+      right: 6%;
+      width: 68px;
+    }
+
+    .deco-saturn-intro {
+      bottom: 24px;
+      left: 5%;
+      width: 82px;
+      animation-delay: -3s;
+    }
+
+    /* =========================================================================
+       BANNER "HAPPY BIRTHDAY" SAAT TOMBOL PEMBUKA DIKLIK
+       ========================================================================= */
+    #celebration-banner {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+      padding: 20px;
+    }
+
+    #celebration-banner.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .celebration-pill {
+      text-align: center;
+      padding: 24px 36px;
+      border-radius: 32px;
+      background: rgba(18, 22, 48, 0.82);
+      border: 1.5px solid rgba(255, 212, 121, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 198, 130, 0.28);
+      transform: scale(0.8);
+      transition: transform 0.5s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    #celebration-banner.is-active .celebration-pill {
+      transform: scale(1);
+    }
+
+    .celebration-text {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 8vw, 4rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: linear-gradient(120deg, #fff5d6, #ffd479, #ff9ebc, #c2b8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+    }
+
+    .celebration-sub {
+      margin-top: 8px;
+      font-family: var(--font-hand);
+      font-size: clamp(1.3rem, 4vw, 1.85rem);
+      color: #ffe8c8;
+    }
+
+    /* =========================================================================
+       KONTEN UTAMA
+       ========================================================================= */
+    main.page {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 46px 20px 130px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s ease 0.25s, transform 0.8s ease 0.25s;
+    }
+
+    body.is-opened main.page {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Header ucapan atas */
+    .hero-header {
+      position: relative;
+      text-align: center;
+      margin: 12px auto 40px;
+      max-width: 720px;
+      padding: 8px 12px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 224, 178, 0.24);
+      color: var(--accent-gold);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.12;
+      background: linear-gradient(115deg, #fff6e5 12%, #ffd479 52%, #ffa8be 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+      text-shadow: 0 6px 28px rgba(255, 198, 128, 0.16);
+    }
+
+    .hero-tagline {
+      font-size: 1.02rem;
+      color: var(--text-soft);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .constellation-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 22px auto 0;
+      color: var(--accent-gold);
+      opacity: 0.8;
+    }
+
+    .constellation-divider::before,
+    .constellation-divider::after {
+      content: '';
+      height: 1px;
+      width: 68px;
+      background: linear-gradient(90deg, transparent, rgba(255, 212, 121, 0.65), transparent);
+    }
+
+    /* =========================================================================
+       FITUR 3: KARTU UCAPAN ULANG TAHUN LUCU & HANGAT
+       ========================================================================= */
+    .section-block {
+      margin-bottom: 64px;
+    }
+
+    .greeting-card-wrap {
+      position: relative;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .greeting-sticker-moon {
+      position: absolute;
+      top: -28px;
+      right: -12px;
+      width: 66px;
+      z-index: 4;
+      animation: floatSlow 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .greeting-sticker-planet {
+      position: absolute;
+      bottom: -24px;
+      left: -18px;
+      width: 78px;
+      z-index: 4;
+      animation: floatSlow 6.8s ease-in-out infinite;
+      animation-delay: -2.4s;
+      pointer-events: none;
+    }
+
+    .greeting-card {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 212, 121, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 90%, rgba(255, 153, 184, 0.12), transparent 40%),
+        var(--card-bg);
+      border: 1.5px solid rgba(255, 224, 178, 0.28);
+      border-radius: 32px;
+      padding: 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--card-shadow);
+    }
+
+    .greeting-inner {
+      border: 1.5px dashed rgba(255, 212, 121, 0.34);
+      border-radius: 22px;
+      padding: 36px 34px 32px;
+      position: relative;
+    }
+
+    .greeting-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 153, 184, 0.16);
+      border: 1px solid rgba(255, 153, 184, 0.35);
+      color: #ffd0df;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .greeting-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 4.8vw, 2.45rem);
+      font-weight: 700;
+      color: var(--accent-gold);
+      line-height: 1.2;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .greeting-message {
+      font-size: clamp(0.98rem, 2.3vw, 1.07rem);
+      color: var(--text-main);
+      white-space: pre-line;
+      line-height: 1.85;
+      letter-spacing: 0.005em;
+    }
+
+    .greeting-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 224, 178, 0.16);
+    }
+
+    .greeting-sign {
+      font-family: var(--font-hand);
+      font-size: 1.48rem;
+      color: #ffd9a0;
+    }
+
+    .btn-chip {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 212, 121, 0.13);
+      border: 1px solid rgba(255, 212, 121, 0.34);
+      color: #ffe8b3;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-chip:hover {
+      background: rgba(255, 212, 121, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       FITUR 4: GALERI POLAROID KENANGAN
+       ========================================================================= */
+    .section-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-peach);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4.2vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-desc {
+      margin-top: 6px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 30px 26px;
+      align-items: start;
+      justify-items: center;
+      padding: 12px 6px;
+    }
+
+    .polaroid-card {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      background: var(--polaroid-paper);
+      padding: 12px 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 18px 36px rgba(4, 6, 22, 0.48), 0 0 0 1px rgba(255, 238, 204, 0.4);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-10px) rotate(0deg) scale(1.03);
+      box-shadow: 0 26px 50px rgba(255, 198, 130, 0.24), 0 10px 24px rgba(0, 0, 0, 0.45);
+      z-index: 6;
+    }
+
+    .polaroid-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(var(--tape-rot, -2deg));
+      width: 72px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--tape-color, rgba(255, 219, 148, 0.78));
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      z-index: 2;
+    }
+
+    .polaroid-sticker {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 1.25rem;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      border-radius: 7px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 212, 121, 0.12), transparent 50%),
+        #121730;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.5s ease;
+    }
+
+    .polaroid-frame img.fit-contain {
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .polaroid-card:hover .polaroid-frame img {
+      transform: scale(1.04);
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      text-align: center;
+      background: linear-gradient(145deg, #1b2249, #2b2248);
+      color: #ffd9a0;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .img-fallback span.emoji {
+      font-size: 1.8rem;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-hand);
+      color: var(--polaroid-ink);
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-top: 12px;
+      padding: 0 4px;
+    }
+
+    .polaroid-date {
+      font-size: 0.74rem;
+      color: #8b7b96;
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================================================================
+       FITUR 5: TOMBOL KEJUTAN KECIL (DOA / UCAPAN EKSTRA)
+       ========================================================================= */
+    .surprise-box {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 34px 28px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(255, 212, 121, 0.14), transparent 45%),
+        var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--card-shadow);
+      text-align: center;
+    }
+
+    .surprise-icon {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: twinklePulse 2.8s ease-in-out infinite;
+    }
+
+    .surprise-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3.8vw, 1.75rem);
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .surprise-sub {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+    }
+
+    .btn-surprise {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #251935;
+      background: linear-gradient(135deg, #ffd479 0%, #ffb4a2 100%);
+      box-shadow: 0 10px 26px rgba(255, 180, 140, 0.34);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-surprise:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 32px rgba(255, 180, 140, 0.45);
+    }
+
+    .btn-surprise:active {
+      transform: scale(0.97);
+    }
+
+    .extra-wish-card {
+      margin-top: 22px;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 248, 232, 0.1);
+      border: 1px solid rgba(255, 212, 121, 0.34);
+      text-align: center;
+      display: none;
+    }
+
+    .extra-wish-card.is-visible {
+      display: block;
+      animation: popIn 0.42s cubic-bezier(0.22, 1.3, 0.36, 1);
+    }
+
+    .extra-wish-count {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      background: rgba(255, 212, 121, 0.14);
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .extra-wish-text {
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: var(--text-main);
+    }
+
+    /* =========================================================================
+       FITUR 2: PEMUTAR MUSIK SEDERHANA (FLOATING PILL)
+       ========================================================================= */
+    .music-player {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      z-index: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: min(92vw, 410px);
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(19, 24, 52, 0.88);
+      border: 1px solid rgba(255, 224, 178, 0.28);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px rgba(3, 5, 18, 0.58);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    body.is-opened .music-player {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .music-disc {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 35%, #ffe6a8, #ffab80 55%, #5c3a6e 100%);
+      box-shadow: 0 0 14px rgba(255, 200, 128, 0.35);
+      font-size: 1.05rem;
+    }
+
+    .music-disc.is-playing {
+      animation: spinDisc 7s linear infinite;
+    }
+
+    .music-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .music-title {
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-status {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-progress {
+      width: 100%;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      margin-top: 4px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .music-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ffd479, #ff99b8);
+      transition: width 0.2s linear;
+    }
+
+    .music-toggle {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffe29a, #ffab80);
+      color: #241935;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(255, 178, 128, 0.36);
+      transition: transform 0.2s ease;
+    }
+
+    .music-toggle:hover {
+      transform: scale(1.08);
+    }
+
+    /* =========================================================================
+       FOOTER & TOMBOL EDIT HALAMAN
+       ========================================================================= */
+    .page-footer {
+      text-align: center;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-ghost {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 224, 178, 0.2);
+      color: var(--text-soft);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 212, 121, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       MODAL LIGHTBOX FOTO POLAROID
+       ========================================================================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background: rgba(7, 10, 26, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-card {
+      position: relative;
+      width: min(92vw, 440px);
+      background: var(--polaroid-paper);
+      border-radius: 16px;
+      padding: 14px 14px 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      animation: popIn 0.3s ease;
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #121730;
+      display: block;
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-hand);
+      font-size: 1.55rem;
+      color: var(--polaroid-ink);
+      margin-top: 12px;
+      line-height: 1.25;
+    }
+
+    .lightbox-date {
+      font-size: 0.78rem;
+      color: #82728d;
+      margin-top: 4px;
+    }
+
+    .lightbox-close,
+    .lightbox-nav {
+      position: absolute;
+      border: none;
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(20, 24, 52, 0.85);
+      color: #fff6e5;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-nav:hover {
+      background: rgba(45, 50, 92, 0.95);
+      transform: scale(1.08);
+    }
+
+    .lightbox-close { top: -14px; right: -14px; }
+    .lightbox-nav.prev { left: -16px; top: 44%; transform: translateY(-50%); }
+    .lightbox-nav.next { right: -16px; top: 44%; transform: translateY(-50%); }
+    .lightbox-nav.prev:hover,
+    .lightbox-nav.next:hover { transform: translateY(-50%) scale(1.08); }
+
+    /* =========================================================================
+       PANEL EDITOR LANGSUNG DI BROWSER ("MODE EDIT")
+       ========================================================================= */
+    .edit-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      background: rgba(5, 8, 22, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .edit-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .edit-drawer {
+      width: min(100vw, 460px);
+      height: 100%;
+      background: #141936;
+      border-left: 1px solid rgba(255, 224, 178, 0.22);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .edit-overlay.is-open .edit-drawer {
+      transform: translateX(0);
+    }
+
+    .edit-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .edit-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--accent-gold);
+    }
+
+    .edit-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      overflow-x: auto;
+    }
+
+    .edit-tab {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: var(--text-soft);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .edit-tab.is-active {
+      background: rgba(255, 212, 121, 0.18);
+      border-color: rgba(255, 212, 121, 0.5);
+      color: var(--accent-gold);
+    }
+
+    .edit-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .edit-panel { display: none; flex-direction: column; gap: 13px; }
+    .edit-panel.is-active { display: flex; }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 5px;
+    }
+
+    .field input[type="text"],
+    .field textarea,
+    .field select {
+      width: 100%;
+      border: 1px solid rgba(255, 224, 178, 0.22);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      padding: 9px 12px;
+      outline: none;
+    }
+
+    .field input[type="text"]:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--accent-gold);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field small {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .edit-item-card {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edit-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .edit-thumb {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #0b1026;
+      flex-shrink: 0;
+    }
+
+    .file-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255, 212, 121, 0.14);
+      border: 1px solid rgba(255, 212, 121, 0.34);
+      color: var(--accent-gold);
+      cursor: pointer;
+    }
+
+    .file-btn input {
+      display: none;
+    }
+
+    .btn-danger-mini {
+      border: 1px solid rgba(255, 130, 150, 0.35);
+      background: rgba(255, 110, 135, 0.12);
+      color: #ffb8c6;
+      font-size: 0.75rem;
+      padding: 5px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .edit-foot {
+      padding: 14px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #10142e;
+    }
+
+    .edit-foot-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .edit-foot .btn-primary {
+      flex: 1;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+    }
+
+    .edit-toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 1400;
+      background: #232a54;
+      border: 1px solid rgba(255, 212, 121, 0.5);
+      color: #fff6e0;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .edit-toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       RESPONSIF UNTUK LAYAR HP
+       ========================================================================= */
+    @media (max-width: 680px) {
+      .intro-polaroids {
+        min-height: 145px;
+        margin-bottom: 18px;
+      }
+
+      .intro-mini-polaroid {
+        width: 96px;
+        padding: 5px 5px 18px;
+      }
+
+      .intro-mini-polaroid:nth-child(2) {
+        width: 108px;
+      }
+
+      .intro-mini-polaroid:nth-child(4) {
+        display: none;
+      }
+
+      .intro-mini-polaroid .mini-cap {
+        font-size: 0.72rem;
+      }
+
+      .intro-card {
+        padding: 22px 18px 24px;
+      }
+
+      .deco-moon-intro { width: 48px; top: 4px; right: 4%; }
+      .deco-saturn-intro { width: 54px; bottom: 8px; left: 2%; }
+
+      .greeting-inner {
+        padding: 26px 18px 24px;
+      }
+
+      .greeting-sticker-moon { width: 48px; top: -22px; right: 0; }
+      .greeting-sticker-planet { width: 56px; bottom: -20px; left: -6px; }
+
+      .polaroid-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 24px 14px;
+      }
+
+      .polaroid-card {
+        padding: 9px 9px 15px;
+      }
+
+      .polaroid-caption {
+        font-size: 1.08rem;
+      }
+
+      .lightbox-nav.prev { left: 6px; }
+      .lightbox-nav.next { right: 6px; }
+      .lightbox-close { top: -12px; right: 4px; }
+    }
+  </style>
+</head>
+<body class="lock-scroll">
+
+  <!-- Latar langit bintang & nebula -->
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-orb one" aria-hidden="true"></div>
+  <div class="nebula-orb two" aria-hidden="true"></div>
+  <div class="nebula-orb three" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================================
+       FITUR 2: ELEMEN <audio> UTAMA
+       Ganti atribut src (atau lewat pengaturan di bawah) jika nama file berubah.
+       Pastikan file lagu ada di folder yang sama dengan index.html.
+       ========================================================================= -->
+  <audio id="bg-audio" preload="metadata" loop>
+    <source id="bg-audio-source" src="WhatsApp Audio 2026-12-29 at 17.42.03.mp4" type="audio/mp4" />
+    Browser kamu tidak mendukung pemutar audio HTML5.
+  </audio>
+
+  <!-- =========================================================================
+       FITUR 1: LAYAR PEMBUKA (OPENING SCREEN)
+       ========================================================================= -->
+  <section id="intro-screen" aria-label="Layar pembuka ulang tahun">
+    <div class="intro-stage">
+      <!-- Hiasan bulan sabit -->
+      <svg class="deco-planet deco-moon-intro" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="moonGrad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFF2C6" />
+            <stop offset="1" stop-color="#FFB980" />
+          </linearGradient>
+        </defs>
+        <path d="M68 18C52 18 39 31 39 47C39 63 52 76 68 76C72 76 76 75 79 73C73 82 62 88 50 88C30 88 14 72 14 52C14 32 30 16 50 16C57 16 63 17 68 18Z" fill="url(#moonGrad)" />
+        <path d="M74 30L76.2 35.8L82 38L76.2 40.2L74 46L71.8 40.2L66 38L71.8 35.8L74 30Z" fill="#FFE6A8" />
+        <circle cx="84" cy="56" r="3" fill="#FFD1DC" />
+      </svg>
+
+      <!-- Hiasan planet bercincin -->
+      <svg class="deco-planet deco-saturn-intro" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="planetGrad1" x1="35" y1="16" x2="85" y2="66" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFD49A" />
+            <stop offset="1" stop-color="#E488A8" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="60" cy="43" rx="50" ry="13" transform="rotate(-14 60 43)" stroke="#FFE4B5" stroke-width="5" opacity="0.65" />
+        <circle cx="60" cy="42" r="24" fill="url(#planetGrad1)" />
+        <path d="M11 54C26 59 54 55 109 32" stroke="#FFF2CC" stroke-width="4" stroke-linecap="round" opacity="0.88" />
+      </svg>
+
+      <!-- Polaroid mengambang di layar pembuka (diisi otomatis oleh JS) -->
+      <div class="intro-polaroids" id="intro-polaroids"></div>
+
+      <!-- Kotak pembuka dengan tombol -->
+      <div class="intro-card">
+        <div class="intro-badge" id="intro-badge">✦ Transmission from the Stars ✦</div>
+        <h1 class="intro-title" id="intro-title">Ada Kejutan Kecil di Antariksa</h1>
+        <p class="intro-subtitle" id="intro-subtitle">
+          Sebuah kartu ulang tahun hangat khusus buat kamu, Yoshi. Siap buka hadiah bintangnya?
+        </p>
+        <button class="btn-primary" id="open-btn" type="button">
+          <span>✨</span>
+          <span id="open-btn-text">Buka Kejutan &amp; Putar Musik</span>
+        </button>
+        <p class="intro-hint" id="intro-hint">
+          Naikkan volume sedikit biar lagunya ikut menemani 🎵
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner animasi "Happy Birthday" saat tombol dibuka -->
+  <div id="celebration-banner" aria-live="polite">
+    <div class="celebration-pill">
+      <div class="celebration-text" id="celebration-text">Happy Birthday!</div>
+      <div class="celebration-sub" id="celebration-sub">selamat mengorbit ke usia yang baru ✨</div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       HALAMAN UTAMA (TERBUKA SETELAH TOMBOL DIKLIK)
+       ========================================================================= -->
+  <main class="page" id="main-page">
+    <!-- Header Sambutan -->
+    <header class="hero-header">
+      <div class="hero-chip" id="hero-chip">🪐 Special Orbit · Birthday Edition</div>
+      <h2 class="hero-heading" id="hero-heading">Happy Birthday!</h2>
+      <p class="hero-tagline" id="hero-tagline">
+        Di antara jutaan bintang malam ini, kamu tetap bagian paling hangat dan paling bersinar.
+      </p>
+      <div class="constellation-divider" aria-hidden="true">✦ ⋆ ✦</div>
+    </header>
+
+    <!-- =======================================================================
+         FITUR 3: KARTU UCAPAN ULANG TAHUN
+         ======================================================================= -->
+    <section class="section-block" aria-labelledby="greeting-title">
+      <div class="greeting-card-wrap">
+        <!-- Stiker bulan kecil -->
+        <svg class="greeting-sticker-moon" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M68 18C52 18 39 31 39 47C39 63 52 76 68 76C72 76 76 75 79 73C73 82 62 88 50 88C30 88 14 72 14 52C14 32 30 16 50 16C57 16 63 17 68 18Z" fill="#FFD98E" />
+          <path d="M74 28L76.4 34.6L83 37L76.4 39.4L74 46L71.6 39.4L65 37L71.6 34.6L74 28Z" fill="#FFF2CC" />
+        </svg>
+
+        <!-- Stiker planet kecil -->
+        <svg class="greeting-sticker-planet" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+          <ellipse cx="60" cy="43" rx="48" ry="12" transform="rotate(-12 60 43)" stroke="#FFD479" stroke-width="5" opacity="0.6" />
+          <circle cx="60" cy="42" r="22" fill="#FFABC0" />
+          <path d="M13 53C30 58 60 52 108 32" stroke="#FFEFC8" stroke-width="4" stroke-linecap="round" opacity="0.88" />
+        </svg>
+
+        <article class="greeting-card">
+          <div class="greeting-inner">
+            <div class="greeting-stamp" id="greeting-stamp">💌 Little Space Note</div>
+            <h2 class="greeting-title" id="greeting-title">yoshiiipi birthdayayay</h2>
+            <p class="greeting-message" id="greeting-message"></p>
+            <div class="greeting-footer">
+              <span class="greeting-sign" id="greeting-sign">with lots of starlight ✦</span>
+              <button class="btn-chip" id="replay-confetti-btn" type="button">
+                🎉 Semprot Konfeti
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         FITUR 4: GALERI FOTO POLAROID KENANGAN
+         ======================================================================= -->
+    <section class="section-block" aria-labelledby="gallery-title">
+      <div class="section-header">
+        <div class="section-kicker" id="gallery-kicker">✦ Starlight Album ✦</div>
+        <h2 class="section-title" id="gallery-title">Galeri Polaroid &amp; Momen Lucu</h2>
+        <p class="section-desc" id="gallery-desc">
+          Klik salah satu foto polaroid kalau mau lihat lebih dekat 🌙
+        </p>
+      </div>
+      <div class="polaroid-grid" id="polaroid-grid"></div>
+    </section>
+
+    <!-- =======================================================================
+         FITUR 5: TOMBOL KEJUTAN KECIL (DOA / UCAPAN EKSTRA)
+         ======================================================================= -->
+    <section class="section-block" aria-labelledby="surprise-heading">
+      <div class="surprise-box">
+        <div class="surprise-icon" aria-hidden="true">🎁</div>
+        <h2 class="surprise-heading" id="surprise-heading">Masih ada kapsul kejutan kecil!</h2>
+        <p class="surprise-sub" id="surprise-sub">
+          Kalau senyumnya sudah muncul, coba tekan tombol di bawah buat doa &amp; ucapan ekstra 🚀
+        </p>
+        <button class="btn-surprise" id="surprise-btn" type="button">
+          <span>✨</span>
+          <span id="surprise-btn-text">Klik untuk doa/ucapan ekstra</span>
+        </button>
+        <div class="extra-wish-card" id="extra-wish-card" aria-live="polite">
+          <div class="extra-wish-count" id="extra-wish-count">Pesan 1</div>
+          <p class="extra-wish-text" id="extra-wish-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer + akses edit -->
+    <footer class="page-footer">
+      <p id="footer-text">✦ Selamat ulang tahun, Yoshi Alkarosi Ahmad — keep shining bright! ✦</p>
+      <div class="footer-actions">
+        <button class="btn-ghost" id="back-to-intro-btn" type="button">↺ Lihat Layar Pembuka</button>
+        <button class="btn-ghost" id="open-edit-btn" type="button">✎ Edit Teks, Foto &amp; Lagu</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================================
+       FITUR 2: KONTROL PEMUTAR MUSIK SEDERHANA
+       ========================================================================= -->
+  <aside class="music-player" aria-label="Pemutar musik latar">
+    <div class="music-disc" id="music-disc" aria-hidden="true">🪐</div>
+    <div class="music-meta">
+      <div class="music-title" id="music-title">Lagu Spesial buat Yoshi</div>
+      <div class="music-status" id="music-status">Siap diputar ♪</div>
+      <div class="music-progress" id="music-progress" title="Klik untuk lompat posisi lagu">
+        <div class="music-progress-fill" id="music-progress-fill"></div>
+      </div>
+    </div>
+    <button class="music-toggle" id="music-toggle-btn" type="button" aria-label="Putar atau jeda musik">
+      ▶
+    </button>
+  </aside>
+
+  <!-- Modal Lightbox saat foto polaroid diklik -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tampilan foto polaroid">
+    <div class="lightbox-card">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Tutup">✕</button>
+      <button class="lightbox-nav prev" id="lightbox-prev" type="button" aria-label="Foto sebelumnya">‹</button>
+      <button class="lightbox-nav next" id="lightbox-next" type="button" aria-label="Foto berikutnya">›</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <p class="lightbox-date" id="lightbox-date"></p>
+    </div>
+  </div>
+
+  <!-- Panel Edit Langsung (supaya gampang mengubah teks, foto, lagu tanpa ribet!) -->
+  <div class="edit-overlay" id="edit-overlay" role="dialog" aria-modal="true" aria-label="Editor halaman">
+    <div class="edit-drawer">
+      <div class="edit-head">
+        <h3>✎ Edit Halaman Ini</h3>
+        <button class="btn-ghost" id="close-edit-btn" type="button">Tutup ✕</button>
+      </div>
+      <div class="edit-tabs">
+        <button class="edit-tab is-active" data-tab="tab-teks" type="button">Teks &amp; Ucapan</button>
+        <button class="edit-tab" data-tab="tab-musik" type="button">Lagu</button>
+        <button class="edit-tab" data-tab="tab-foto" type="button">Foto Polaroid</button>
+        <button class="edit-tab" data-tab="tab-doa" type="button">Doa Ekstra</button>
+      </div>
+      <div class="edit-body">
+        <!-- Tab 1: Teks -->
+        <div class="edit-panel is-active" id="tab-teks">
+          <div class="field">
+            <label for="ed-intro-badge">Label kecil layar pembuka</label>
+            <input id="ed-intro-badge" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-intro-title">Judul layar pembuka</label>
+            <input id="ed-intro-title" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-intro-subtitle">Kalimat kecil layar pembuka</label>
+            <input id="ed-intro-subtitle" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-open-btn">Teks tombol pembuka</label>
+            <input id="ed-open-btn" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-celebration-text">Tulisan animasi saat dibuka</label>
+            <input id="ed-celebration-text" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-celebration-sub">Subjudul animasi saat dibuka</label>
+            <input id="ed-celebration-sub" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-hero-heading">Judul utama atas</label>
+            <input id="ed-hero-heading" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-hero-tagline">Subjudul utama atas</label>
+            <input id="ed-hero-tagline" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-card-title">Judul kartu ucapan</label>
+            <input id="ed-card-title" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-card-message">Isi pesan ulang tahun</label>
+            <textarea id="ed-card-message" style="min-height: 170px;"></textarea>
+          </div>
+          <div class="field">
+            <label for="ed-card-sign">Tanda tangan kartu</label>
+            <input id="ed-card-sign" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-gallery-title">Judul galeri polaroid</label>
+            <input id="ed-gallery-title" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-surprise-btn">Teks tombol doa ekstra</label>
+            <input id="ed-surprise-btn" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-footer">Teks footer bawah</label>
+            <input id="ed-footer" type="text" />
+          </div>
+        </div>
+
+        <!-- Tab 2: Musik -->
+        <div class="edit-panel" id="tab-musik">
+          <div class="field">
+            <label for="ed-song-title">Judul lagu yang tampil</label>
+            <input id="ed-song-title" type="text" />
+          </div>
+          <div class="field">
+            <label for="ed-song-src">Nama file / path lagu</label>
+            <input id="ed-song-src" type="text" />
+            <small>Default: <code>WhatsApp Audio 2026-12-29 at 17.42.03.mp4</code>. Pastikan file ada satu folder dengan <code>index.html</code>.</small>
+          </div>
+          <div class="field">
+            <label>Atau pilih file lagu baru untuk dicoba langsung</label>
+            <label class="file-btn">
+              🎵 Pilih File Audio (.mp3 / .mp4 / .m4a)
+              <input id="ed-song-file" type="file" accept="audio/*,video/mp4" />
+            </label>
+            <small>File dari tombol ini hanya untuk preview di tab ini (biar ukuran file HTML tidak membengkak).</small>
+          </div>
+        </div>
+
+        <!-- Tab 3: Foto Polaroid -->
+        <div class="edit-panel" id="tab-foto">
+          <div id="ed-photos-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+          <button class="btn-chip" id="ed-add-photo-btn" type="button" style="align-self:flex-start;">
+            + Tambah Foto Polaroid
+          </button>
+        </div>
+
+        <!-- Tab 4: Doa Ekstra -->
+        <div class="edit-panel" id="tab-doa">
+          <div id="ed-wishes-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <button class="btn-chip" id="ed-add-wish-btn" type="button" style="align-self:flex-start;">
+            + Tambah Pesan Kejutan
+          </button>
+        </div>
+      </div>
+
+      <div class="edit-foot">
+        <div class="edit-foot-row">
+          <button class="btn-primary" id="ed-save-btn" type="button">💾 Simpan Perubahan</button>
+          <button class="btn-chip" id="ed-export-btn" type="button">⬇ Unduh HTML Baru</button>
+        </div>
+        <div class="edit-foot-row" style="justify-content:space-between;align-items:center;">
+          <small style="color:var(--text-muted);font-size:0.72rem;">Perubahan otomatis tampil langsung di halaman.</small>
+          <button class="btn-danger-mini" id="ed-reset-btn" type="button">↺ Reset Default</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="edit-toast" id="edit-toast"></div>
+
+  <!-- =========================================================================
+       DATA KONFIGURASI UTAMA — SANGAT MUDAH DIEDIT DI NOTEPAD / VS CODE!
+       Kamu cukup ubah teks, nama file foto, atau nama file lagu di blok JSON ini.
+       Tips: untuk baris baru di dalam teks JSON, gunakan "\n".
+       ========================================================================= -->
+  <script id="birthday-config" type="application/json">
+{
+  "intro": {
+    "badge": "✦ Transmission from the Stars ✦",
+    "title": "Ada Kejutan Kecil di Antariksa",
+    "subtitle": "Sebuah kartu ulang tahun hangat khusus buat kamu, Yoshi. Siap buka hadiah bintangnya?",
+    "buttonText": "Buka Kejutan & Putar Musik",
+    "hint": "Naikkan volume sedikit biar lagunya ikut menemani 🎵"
+  },
+  "celebration": {
+    "text": "Happy Birthday!",
+    "sub": "selamat mengorbit ke usia yang baru, Yoshi ✨"
+  },
+  "hero": {
+    "chip": "🪐 Special Orbit · Birthday Edition",
+    "heading": "Happy Birthday!",
+    "tagline": "Di antara jutaan bintang malam ini, kamu tetap bagian paling hangat dan paling bersinar."
+  },
+  "audio": {
+    "title": "Special Song for Yoshi ♪",
+    "src": "WhatsApp Audio 2026-12-29 at 17.42.03.mp4"
+  },
+  "card": {
+    "stamp": "💌 Little Space Note",
+    "title": "yoshiiipi birthdayayay",
+    "message": "The moment that first time I looked at you,\nI didn't know how much you would come to mean to me.\nThrough every laugh, quiet chat, and little moment we've shared,\nyou've made the days brighter just by being there.\n-If there's anything more beautiful than this intro,\nit's definitely your smile.\n\nHappy birthday boifieee, Yoshi Alkarosi Ahmad.\nI'm glad to be part of your journey, and I hope this new year brings you everything good as planned.",
+    "sign": "with lots of starlight ✦"
+  },
+  "gallery": {
+    "kicker": "✦ Starlight Album ✦",
+    "title": "Galeri Polaroid & Momen Lucu",
+    "desc": "Klik salah satu foto polaroid kalau mau lihat lebih dekat 🌙"
+  },
+  "photos": [
+    {
+      "src": "foto1-kue.jpg",
+      "caption": "Si kecil yang bangga banget sama kue ultahnya 🎂",
+      "date": "Throwback Orbit",
+      "fit": "contain",
+      "sticker": "⭐",
+      "tilt": -4
+    },
+    {
+      "src": "foto2-topi.jpg",
+      "caption": "Mode keren tapi tetep pake topi ultah dong 🎉",
+      "date": "Party Captain",
+      "fit": "contain",
+      "sticker": "🪐",
+      "tilt": 3
+    },
+    {
+      "src": "foto3-peci.jpg",
+      "caption": "Senyum manisnya udah juara dari dulu ✨",
+      "date": "Mini Yoshi",
+      "fit": "cover",
+      "sticker": "🌙",
+      "tilt": -2.5
+    },
+    {
+      "src": "foto4-photobooth-crop.jpg",
+      "caption": "4 gaya wajib kita di depan webcam 🖤",
+      "date": "24 / 10 / 2026",
+      "fit": "cover",
+      "sticker": "💫",
+      "tilt": 3.5
+    },
+    {
+      "src": "foto5-halftone.jpg",
+      "caption": "Dua bintang paling absurd tapi favorit 🫶",
+      "date": "Pop-Art Memory",
+      "fit": "cover",
+      "sticker": "✨",
+      "tilt": -3
+    }
+  ],
+  "surprise": {
+    "heading": "Masih ada kapsul kejutan kecil!",
+    "sub": "Kalau senyumnya sudah muncul, coba tekan tombol di bawah buat doa & ucapan ekstra 🚀",
+    "buttonText": "Klik untuk doa/ucapan ekstra",
+    "wishes": [
+      "Semoga rezekinya seluas galaksi, sehat selalu, dan semua rencana baikmu mulus tanpa macet — termasuk urusan yang bikin overthinking jam 2 pagi! 🌌",
+      "Doa ekstra: semoga kamu selalu dikelilingi orang-orang baik, makanan enak yang nggak habis-habis, dan alasan untuk ketawa setiap hari 🍜✨",
+      "Catatan penting dari pusat antariksa: jangan lupa istirahat, minum air putih, dan kurangi begadang ya, Tuan Yoshi Alkarosi Ahmad 🚀💧",
+      "Semoga di tahun baru usiamu ini, semua mimpi yang dulu cuma kamu bisikkan pelan-pelan satu per satu mulai terwujud ✨🪐",
+      "Fun fact: dari sekian banyak planet dan bintang di alam semesta, tetep paling seru ngobrol dan ketawa bareng kamu. Happy birthday, boifieee! 🫶"
+    ]
+  },
+  "footer": "✦ Selamat ulang tahun, Yoshi Alkarosi Ahmad — keep shining bright! ✦"
+}
+  </script>
+
+  <!-- =========================================================================
+       LOGIKA JAVASCRIPT (Bintang, Konfeti, Audio, Polaroid, Doa, Lightbox & Edit)
+       ========================================================================= -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'yoshi_birthday_config_v1';
+      // Simpan salinan HTML asli sebelum diubah JS agar fitur "Unduh HTML Baru" tetap bersih
+      const RAW_PAGE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+      const TAPE_COLORS = [
+        'rgba(255, 219, 148, 0.78)',
+        'rgba(255, 179, 198, 0.75)',
+        'rgba(196, 184, 255, 0.76)',
+        'rgba(168, 224, 255, 0.72)'
+      ];
+
+      function readEmbeddedConfig() {
+        const el = document.getElementById('birthday-config');
+        return JSON.parse(el.textContent);
+      }
+
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadConfig() {
+        const defaults = readEmbeddedConfig();
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return defaults;
+          const parsed = JSON.parse(saved);
+          // Gabungkan agar field baru tetap punya nilai default
+          return {
+            ...defaults,
+            ...parsed,
+            intro: { ...defaults.intro, ...(parsed.intro || {}) },
+            celebration: { ...defaults.celebration, ...(parsed.celebration || {}) },
+            hero: { ...defaults.hero, ...(parsed.hero || {}) },
+            audio: { ...defaults.audio, ...(parsed.audio || {}) },
+            card: { ...defaults.card, ...(parsed.card || {}) },
+            gallery: { ...defaults.gallery, ...(parsed.gallery || {}) },
+            surprise: { ...defaults.surprise, ...(parsed.surprise || {}) },
+            photos: Array.isArray(parsed.photos) ? parsed.photos : defaults.photos
+          };
+        } catch (err) {
+          return defaults;
+        }
+      }
+
+      let config = loadConfig();
+      let wishIndex = 0;
+      let wishOpenedOnce = false;
+      let lightboxIndex = 0;
+      let previewAudioObjectUrl = null;
+
+      // Helper pembuat fallback jika file foto belum ada
+      function attachImgFallback(img, label) {
+        img.addEventListener('error', () => {
+          const parent = img.parentElement;
+          if (!parent) return;
+          const fallback = document.createElement('div');
+          fallback.className = 'img-fallback';
+          fallback.innerHTML = `<span class="emoji">🪐</span><span>Ganti foto:<br><b>${escapeHtml(label)}</b></span>`;
+          img.replaceWith(fallback);
+        }, { once: true });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        })[ch]);
+      }
+
+      // -----------------------------------------------------------------------
+      // RENDER SELURUH TEKS, POLAROID, DAN AUDIO DARI CONFIG
+      // -----------------------------------------------------------------------
+      function renderAll(updateAudioSrc = true) {
+        document.title = (config.card.title || 'Happy Birthday') + ' ✨';
+
+        // Layar pembuka
+        document.getElementById('intro-badge').textContent = config.intro.badge;
+        document.getElementById('intro-title').textContent = config.intro.title;
+        document.getElementById('intro-subtitle').textContent = config.intro.subtitle;
+        document.getElementById('open-btn-text').textContent = config.intro.buttonText;
+        document.getElementById('intro-hint').textContent = config.intro.hint;
+
+        // Banner animasi
+        document.getElementById('celebration-text').textContent = config.celebration.text;
+        document.getElementById('celebration-sub').textContent = config.celebration.sub;
+
+        // Hero & Kartu Ucapan
+        document.getElementById('hero-chip').textContent = config.hero.chip;
+        document.getElementById('hero-heading').textContent = config.hero.heading;
+        document.getElementById('hero-tagline').textContent = config.hero.tagline;
+        document.getElementById('greeting-stamp').textContent = config.card.stamp;
+        document.getElementById('greeting-title').textContent = config.card.title;
+        document.getElementById('greeting-message').textContent = config.card.message;
+        document.getElementById('greeting-sign').textContent = config.card.sign;
+
+        // Header Galeri & Kotak Kejutan & Footer
+        document.getElementById('gallery-kicker').textContent = config.gallery.kicker;
+        document.getElementById('gallery-title').textContent = config.gallery.title;
+        document.getElementById('gallery-desc').textContent = config.gallery.desc;
+        document.getElementById('surprise-heading').textContent = config.surprise.heading;
+        document.getElementById('surprise-sub').textContent = config.surprise.sub;
+        document.getElementById('surprise-btn-text').textContent = wishOpenedOnce
+          ? 'Klik lagi buat doa berikutnya'
+          : config.surprise.buttonText;
+        document.getElementById('footer-text').textContent = config.footer;
+
+        // Audio
+        document.getElementById('music-title').textContent = config.audio.title;
+        if (updateAudioSrc && !previewAudioObjectUrl) {
+          const audioEl = document.getElementById('bg-audio');
+          const srcEl = document.getElementById('bg-audio-source');
+          if (srcEl.getAttribute('src') !== config.audio.src) {
+            srcEl.setAttribute('src', config.audio.src);
+            audioEl.load();
+          }
+        }
+
+        // Polaroid mini di layar pembuka (ambil maksimal 4 foto)
+        const introWrap = document.getElementById('intro-polaroids');
+        introWrap.innerHTML = '';
+        const introPhotos = config.photos.slice(0, 4);
+        introPhotos.forEach((p, idx) => {
+          const card = document.createElement('div');
+          card.className = 'intro-mini-polaroid';
+          const tape = document.createElement('div');
+          tape.className = 'tape';
+          tape.style.setProperty('--tr', (idx % 2 === 0 ? -4 : 4) + 'deg');
+          tape.style.background = TAPE_COLORS[idx % TAPE_COLORS.length];
+
+          const img = document.createElement('img');
+          img.src = p.src;
+          img.alt = p.caption || 'Foto kenangan';
+          if (p.fit === 'contain') img.classList.add('fit-contain');
+          attachImgFallback(img, p.src);
+
+          const cap = document.createElement('div');
+          cap.className = 'mini-cap';
+          cap.textContent = p.caption || '';
+
+          card.append(tape, img, cap);
+          introWrap.appendChild(card);
+        });
+
+        // Galeri Polaroid utama
+        const grid = document.getElementById('polaroid-grid');
+        grid.innerHTML = '';
+        config.photos.forEach((p, idx) => {
+          const fig = document.createElement('figure');
+          fig.className = 'polaroid-card';
+          const tilt = typeof p.tilt === 'number' ? p.tilt : (idx % 2 === 0 ? -3 : 3);
+          fig.style.setProperty('--tilt', tilt + 'deg');
+          fig.style.setProperty('--tape-rot', (idx % 2 === 0 ? -3 : 3) + 'deg');
+          fig.style.setProperty('--tape-color', TAPE_COLORS[idx % TAPE_COLORS.length]);
+          fig.setAttribute('tabindex', '0');
+          fig.setAttribute('role', 'button');
+          fig.setAttribute('aria-label', 'Perbesar foto: ' + (p.caption || 'Kenangan'));
+
+          const tape = document.createElement('div');
+          tape.className = 'polaroid-tape';
+
+          const sticker = document.createElement('span');
+          sticker.className = 'polaroid-sticker';
+          sticker.textContent = p.sticker || '✦';
+          sticker.setAttribute('aria-hidden', 'true');
+
+          const frame = document.createElement('div');
+          frame.className = 'polaroid-frame';
+          const img = document.createElement('img');
+          img.src = p.src;
+          img.alt = p.caption || 'Foto polaroid';
+          img.loading = 'lazy';
+          if (p.fit === 'contain') img.classList.add('fit-contain');
+          attachImgFallback(img, p.src);
+          frame.appendChild(img);
+
+          const cap = document.createElement('figcaption');
+          cap.className = 'polaroid-caption';
+          cap.textContent = p.caption || '';
+
+          const dt = document.createElement('div');
+          dt.className = 'polaroid-date';
+          dt.textContent = p.date || '';
+
+          fig.append(tape, sticker, frame, cap);
+          if (p.date) fig.appendChild(dt);
+
+          const open = () => openLightbox(idx);
+          fig.addEventListener('click', open);
+          fig.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              open();
+            }
+          });
+          grid.appendChild(fig);
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // KANVAS BINTANG BERKEDIP & BINTANG JATUH LEMBUT
+      // -----------------------------------------------------------------------
+      const starsCanvas = document.getElementById('stars-canvas');
+      const sCtx = starsCanvas.getContext('2d');
+      let stars = [];
+      let shootingStar = null;
+
+      function resizeStars() {
+        starsCanvas.width = window.innerWidth;
+        starsCanvas.height = window.innerHeight;
+        const count = Math.min(165, Math.floor((window.innerWidth * window.innerHeight) / 8500));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * starsCanvas.width,
+          y: Math.random() * starsCanvas.height,
+          r: Math.random() * 1.8 + 0.4,
+          alpha: Math.random() * 0.7 + 0.25,
+          speed: Math.random() * 0.018 + 0.006,
+          phase: Math.random() * Math.PI * 2,
+          color: Math.random() > 0.78 ? '#ffd996' : Math.random() > 0.6 ? '#ffd0df' : '#fff8ee'
+        }));
+      }
+
+      function spawnShootingStar() {
+        shootingStar = {
+          x: Math.random() * starsCanvas.width * 0.7,
+          y: Math.random() * starsCanvas.height * 0.35,
+          len: 90 + Math.random() * 60,
+          vx: 8 + Math.random() * 3,
+          vy: 3.4 + Math.random() * 1.8,
+          alpha: 1
+        };
+      }
+
+      function drawStars(t) {
+        sCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+        for (const st of stars) {
+          const twinkle = 0.55 + 0.45 * Math.sin(t * 0.0018 * (st.speed * 70) + st.phase);
+          sCtx.globalAlpha = st.alpha * twinkle;
+          sCtx.fillStyle = st.color;
+          sCtx.beginPath();
+          sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+        sCtx.globalAlpha = 1;
+
+        if (!shootingStar && Math.random() < 0.0032) {
+          spawnShootingStar();
+        }
+        if (shootingStar) {
+          const grad = sCtx.createLinearGradient(
+            shootingStar.x,
+            shootingStar.y,
+            shootingStar.x - shootingStar.len,
+            shootingStar.y - shootingStar.len * 0.42
+          );
+          grad.addColorStop(0, `rgba(255, 240, 200, ${shootingStar.alpha})`);
+          grad.addColorStop(1, 'rgba(255, 240, 200, 0)');
+          sCtx.strokeStyle = grad;
+          sCtx.lineWidth = 2;
+          sCtx.beginPath();
+          sCtx.moveTo(shootingStar.x, shootingStar.y);
+          sCtx.lineTo(shootingStar.x - shootingStar.len, shootingStar.y - shootingStar.len * 0.42);
+          sCtx.stroke();
+
+          shootingStar.x += shootingStar.vx;
+          shootingStar.y += shootingStar.vy;
+          shootingStar.alpha -= 0.018;
+          if (shootingStar.alpha <= 0) shootingStar = null;
+        }
+        requestAnimationFrame(drawStars);
+      }
+
+      resizeStars();
+      window.addEventListener('resize', resizeStars);
+      requestAnimationFrame(drawStars);
+
+      // -----------------------------------------------------------------------
+      // ANIMASI KONFETI RINGAN (BINTANG & KERTAS WARNA HANGAT)
+      // -----------------------------------------------------------------------
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const cCtx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiRunning = false;
+      const CONFETTI_COLORS = ['#ffd479', '#ffab80', '#ff99b8', '#c2b8ff', '#fff2cc', '#a8e0ff'];
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      resizeConfetti();
+      window.addEventListener('resize', resizeConfetti);
+
+      function drawStarShape(ctx, r) {
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const angle = (i * Math.PI) / 2;
+          ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+          const mid = angle + Math.PI / 4;
+          ctx.lineTo(Math.cos(mid) * r * 0.36, Math.sin(mid) * r * 0.36);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function launchConfetti(amount = 85) {
+        const w = confettiCanvas.width;
+        const h = confettiCanvas.height;
+        for (let i = 0; i < amount; i++) {
+          const fromCenter = Math.random() > 0.38;
+          confettiPieces.push({
+            x: fromCenter ? w * (0.25 + Math.random() * 0.5) : Math.random() * w,
+            y: fromCenter ? h * 0.35 : -20 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * (fromCenter ? 8 : 3.2),
+            vy: fromCenter ? -(3.2 + Math.random() * 6.2) : (1.5 + Math.random() * 2.5),
+            g: 0.11 + Math.random() * 0.05,
+            size: 5 + Math.random() * 6,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.2,
+            color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+            shape: Math.random() > 0.55 ? 'star' : Math.random() > 0.5 ? 'circle' : 'rect',
+            life: 1
+          });
+        }
+        if (!confettiRunning) {
+          confettiRunning = true;
+          requestAnimationFrame(stepConfetti);
+        }
+      }
+
+      function stepConfetti() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces = confettiPieces.filter((p) => p.life > 0.02 && p.y < confettiCanvas.height + 40);
+        for (const p of confettiPieces) {
+          p.vy += p.g;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.992;
+          p.rot += p.vr;
+          p.life -= 0.0052;
+
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.25));
+          cCtx.fillStyle = p.color;
+          if (p.shape === 'star') {
+            drawStarShape(cCtx, p.size * 1.15);
+          } else if (p.shape === 'circle') {
+            cCtx.beginPath();
+            cCtx.arc(0, 0, p.size * 0.48, 0, Math.PI * 2);
+            cCtx.fill();
+          } else {
+            cCtx.fillRect(-p.size * 0.6, -p.size * 0.32, p.size * 1.2, p.size * 0.64);
+          }
+          cCtx.restore();
+        }
+        if (confettiPieces.length > 0) {
+          requestAnimationFrame(stepConfetti);
+        } else {
+          confettiRunning = false;
+          cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // PEMUTAR MUSIK <audio>
+      // -----------------------------------------------------------------------
+      const audioEl = document.getElementById('bg-audio');
+      const musicDisc = document.getElementById('music-disc');
+      const musicToggle = document.getElementById('music-toggle-btn');
+      const musicStatus = document.getElementById('music-status');
+      const musicProgress = document.getElementById('music-progress');
+      const musicProgressFill = document.getElementById('music-progress-fill');
+
+      function updateAudioUI(playing, statusMsg) {
+        musicDisc.classList.toggle('is-playing', playing);
+        musicToggle.textContent = playing ? '⏸' : '▶';
+        if (statusMsg) {
+          musicStatus.textContent = statusMsg;
+        } else {
+          musicStatus.textContent = playing ? 'Sedang diputar ♪' : 'Dijeda · klik ▶ untuk putar';
+        }
+      }
+
+      function tryPlayAudio() {
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => updateAudioUI(true))
+            .catch(() => {
+              updateAudioUI(false, 'Cek file lagu atau klik ▶ lagi');
+            });
+        }
+      }
+
+      audioEl.addEventListener('play', () => updateAudioUI(true));
+      audioEl.addEventListener('pause', () => updateAudioUI(false));
+      audioEl.addEventListener('error', () => {
+        updateAudioUI(false, 'File audio tidak ditemukan');
+      });
+
+      audioEl.addEventListener('timeupdate', () => {
+        if (!audioEl.duration || isNaN(audioEl.duration)) return;
+        const pct = (audioEl.currentTime / audioEl.duration) * 100;
+        musicProgressFill.style.width = pct + '%';
+      });
+
+      musicProgress.addEventListener('click', (e) => {
+        if (!audioEl.duration || isNaN(audioEl.duration)) return;
+        const rect = musicProgress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        audioEl.currentTime = ratio * audioEl.duration;
+      });
+
+      musicToggle.addEventListener('click', () => {
+        if (audioEl.paused) {
+          tryPlayAudio();
+        } else {
+          audioEl.pause();
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // TOMBOL PEMBUKA ("Buka Kejutan & Putar Musik")
+      // -----------------------------------------------------------------------
+      const introScreen = document.getElementById('intro-screen');
+      const celebrationBanner = document.getElementById('celebration-banner');
+
+      document.getElementById('open-btn').addEventListener('click', () => {
+        tryPlayAudio();
+        launchConfetti(110);
+        celebrationBanner.classList.add('is-active');
+
+        setTimeout(() => {
+          introScreen.classList.add('is-hidden');
+          document.body.classList.remove('lock-scroll');
+          document.body.classList.add('is-opened');
+        }, 420);
+
+        setTimeout(() => {
+          celebrationBanner.classList.remove('is-active');
+        }, 2600);
+      });
+
+      document.getElementById('replay-confetti-btn').addEventListener('click', () => {
+        launchConfetti(85);
+      });
+
+      document.getElementById('back-to-intro-btn').addEventListener('click', () => {
+        introScreen.classList.remove('is-hidden');
+        document.body.classList.add('lock-scroll');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // -----------------------------------------------------------------------
+      // TOMBOL KEJUTAN KECIL ("Klik untuk doa/ucapan ekstra")
+      // -----------------------------------------------------------------------
+      const surpriseBtn = document.getElementById('surprise-btn');
+      const extraWishCard = document.getElementById('extra-wish-card');
+      const extraWishText = document.getElementById('extra-wish-text');
+      const extraWishCount = document.getElementById('extra-wish-count');
+
+      surpriseBtn.addEventListener('click', () => {
+        const list = (config.surprise.wishes && config.surprise.wishes.length)
+          ? config.surprise.wishes
+          : ['Semoga harimu selalu hangat, bahagia, dan penuh bintang baik! ✨'];
+
+        const msg = list[wishIndex % list.length];
+        const num = (wishIndex % list.length) + 1;
+        extraWishCount.textContent = `Doa Ekstra #${num} dari ${list.length}`;
+        extraWishText.textContent = msg;
+
+        extraWishCard.classList.remove('is-visible');
+        void extraWishCard.offsetWidth;
+        extraWishCard.classList.add('is-visible');
+
+        wishOpenedOnce = true;
+        document.getElementById('surprise-btn-text').textContent = 'Klik lagi buat doa berikutnya';
+        wishIndex = (wishIndex + 1) % list.length;
+        launchConfetti(40);
+      });
+
+      // -----------------------------------------------------------------------
+      // LIGHTBOX FOTO POLAROID
+      // -----------------------------------------------------------------------
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-caption');
+      const lbDate = document.getElementById('lightbox-date');
+
+      function openLightbox(idx) {
+        if (!config.photos.length) return;
+        lightboxIndex = (idx + config.photos.length) % config.photos.length;
+        const p = config.photos[lightboxIndex];
+        lbImg.src = p.src;
+        lbImg.alt = p.caption || 'Foto kenangan';
+        lbCap.textContent = p.caption || '';
+        lbDate.textContent = p.date || '';
+        lightbox.classList.add('is-open');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+      }
+
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', () => openLightbox(lightboxIndex - 1));
+      document.getElementById('lightbox-next').addEventListener('click', () => openLightbox(lightboxIndex + 1));
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(lightboxIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(lightboxIndex + 1);
+      });
+
+      // -----------------------------------------------------------------------
+      // MODE EDIT LANGSUNG DI BROWSER + UNDUH HTML BARU
+      // -----------------------------------------------------------------------
+      const editOverlay = document.getElementById('edit-overlay');
+      const toastEl = document.getElementById('edit-toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
+      }
+
+      function populateEditor() {
+        document.getElementById('ed-intro-badge').value = config.intro.badge;
+        document.getElementById('ed-intro-title').value = config.intro.title;
+        document.getElementById('ed-intro-subtitle').value = config.intro.subtitle;
+        document.getElementById('ed-open-btn').value = config.intro.buttonText;
+        document.getElementById('ed-celebration-text').value = config.celebration.text;
+        document.getElementById('ed-celebration-sub').value = config.celebration.sub;
+        document.getElementById('ed-hero-heading').value = config.hero.heading;
+        document.getElementById('ed-hero-tagline').value = config.hero.tagline;
+        document.getElementById('ed-card-title').value = config.card.title;
+        document.getElementById('ed-card-message').value = config.card.message;
+        document.getElementById('ed-card-sign').value = config.card.sign;
+        document.getElementById('ed-gallery-title').value = config.gallery.title;
+        document.getElementById('ed-surprise-btn').value = config.surprise.buttonText;
+        document.getElementById('ed-footer').value = config.footer;
+        document.getElementById('ed-song-title').value = config.audio.title;
+        document.getElementById('ed-song-src').value = config.audio.src;
+
+        renderPhotoEditor();
+        renderWishesEditor();
+      }
+
+      function compressImageToDataUrl(file, maxW = 900, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const scale = Math.min(1, maxW / img.width);
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function renderPhotoEditor() {
+        const box = document.getElementById('ed-photos-list');
+        box.innerHTML = '';
+        config.photos.forEach((p, idx) => {
+          const item = document.createElement('div');
+          item.className = 'edit-item-card';
+          item.innerHTML = `
+            <div class="edit-item-top">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img class="edit-thumb" src="${escapeHtml(p.src)}" alt="" onerror="this.style.opacity='0.3'" />
+                <strong style="font-size:0.84rem;color:#ffe6b5;">Polaroid #${idx + 1}</strong>
+              </div>
+              <button class="btn-danger-mini" type="button" data-del="${idx}">Hapus</button>
+            </div>
+            <div class="field">
+              <label>Kapsyen bawah foto</label>
+              <input type="text" data-k="caption" value="${escapeHtml(p.caption)}" />
+            </div>
+            <div class="field">
+              <label>Tanggal / label kecil</label>
+              <input type="text" data-k="date" value="${escapeHtml(p.date || '')}" />
+            </div>
+            <div class="field">
+              <label>Nama file / URL foto</label>
+              <input type="text" data-k="src" value="${escapeHtml(p.src.startsWith('data:') ? '(Foto upload tersimpan)' : p.src)}" ${p.src.startsWith('data:') ? 'placeholder="Tempel URL baru jika ingin ganti"' : ''} />
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;">
+              <label class="file-btn">
+                📷 Upload Ganti Foto
+                <input type="file" accept="image/*" data-upload="${idx}" />
+              </label>
+              <select data-k="fit" style="width:auto;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,0.06);color:#fff7ed;border:1px solid rgba(255,224,178,0.22);font-size:0.78rem;">
+                <option value="cover" ${p.fit !== 'contain' ? 'selected' : ''}>Isi Penuh (Cover)</option>
+                <option value="contain" ${p.fit === 'contain' ? 'selected' : ''}>Tampil Utuh (Contain)</option>
+              </select>
+            </div>
+          `;
+
+          item.querySelector('[data-k="caption"]').addEventListener('input', (e) => {
+            config.photos[idx].caption = e.target.value;
+            renderAll(false);
+          });
+          item.querySelector('[data-k="date"]').addEventListener('input', (e) => {
+            config.photos[idx].date = e.target.value;
+            renderAll(false);
+          });
+          item.querySelector('[data-k="src"]').addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            if (val && val !== '(Foto upload tersimpan)') {
+              config.photos[idx].src = val;
+              item.querySelector('.edit-thumb').src = val;
+              renderAll(false);
+            }
+          });
+          item.querySelector('[data-k="fit"]').addEventListener('change', (e) => {
+            config.photos[idx].fit = e.target.value;
+            renderAll(false);
+          });
+          item.querySelector('[data-upload]').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+              const dataUrl = await compressImageToDataUrl(file);
+              config.photos[idx].src = dataUrl;
+              renderPhotoEditor();
+              renderAll(false);
+              showToast('Foto berhasil diganti ✨');
+            } catch {
+              showToast('Gagal membaca file gambar');
+            }
+          });
+          item.querySelector('[data-del]').addEventListener('click', () => {
+            if (config.photos.length <= 1) {
+              showToast('Minimal sisakan 1 foto polaroid ya');
+              return;
+            }
+            config.photos.splice(idx, 1);
+            renderPhotoEditor();
+            renderAll(false);
+          });
+
+          box.appendChild(item);
+        });
+      }
+
+      function renderWishesEditor() {
+        const box = document.getElementById('ed-wishes-list');
+        box.innerHTML = '';
+        config.surprise.wishes.forEach((w, idx) => {
+          const item = document.createElement('div');
+          item.className = 'edit-item-card';
+          item.innerHTML = `
+            <div class="edit-item-top">
+              <strong style="font-size:0.82rem;color:#ffe6b5;">Doa / Pesan #${idx + 1}</strong>
+              <button class="btn-danger-mini" type="button" data-del-w="${idx}">Hapus</button>
+            </div>
+            <div class="field">
+              <textarea style="min-height:76px;" data-w="${idx}">${escapeHtml(w)}</textarea>
+            </div>
+          `;
+          item.querySelector('textarea').addEventListener('input', (e) => {
+            config.surprise.wishes[idx] = e.target.value;
+          });
+          item.querySelector('[data-del-w]').addEventListener('click', () => {
+            if (config.surprise.wishes.length <= 1) {
+              showToast('Minimal sisakan 1 pesan ekstra ya');
+              return;
+            }
+            config.surprise.wishes.splice(idx, 1);
+            wishIndex = 0;
+            renderWishesEditor();
+          });
+          box.appendChild(item);
+        });
+      }
+
+      // Bind live inputs Tab Teks & Lagu
+      const textBindings = [
+        ['ed-intro-badge', () => config.intro, 'badge'],
+        ['ed-intro-title', () => config.intro, 'title'],
+        ['ed-intro-subtitle', () => config.intro, 'subtitle'],
+        ['ed-open-btn', () => config.intro, 'buttonText'],
+        ['ed-celebration-text', () => config.celebration, 'text'],
+        ['ed-celebration-sub', () => config.celebration, 'sub'],
+        ['ed-hero-heading', () => config.hero, 'heading'],
+        ['ed-hero-tagline', () => config.hero, 'tagline'],
+        ['ed-card-title', () => config.card, 'title'],
+        ['ed-card-message', () => config.card, 'message'],
+        ['ed-card-sign', () => config.card, 'sign'],
+        ['ed-gallery-title', () => config.gallery, 'title'],
+        ['ed-surprise-btn', () => config.surprise, 'buttonText'],
+        ['ed-footer', () => config, 'footer'],
+        ['ed-song-title', () => config.audio, 'title']
+      ];
+
+      textBindings.forEach(([id, targetFn, key]) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          targetFn()[key] = e.target.value;
+          renderAll(false);
+        });
+      });
+
+      document.getElementById('ed-song-src').addEventListener('change', (e) => {
+        if (previewAudioObjectUrl) {
+          URL.revokeObjectURL(previewAudioObjectUrl);
+          previewAudioObjectUrl = null;
+        }
+        config.audio.src = e.target.value.trim();
+        renderAll(true);
+      });
+
+      document.getElementById('ed-song-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (previewAudioObjectUrl) URL.revokeObjectURL(previewAudioObjectUrl);
+        previewAudioObjectUrl = URL.createObjectURL(file);
+        const srcEl = document.getElementById('bg-audio-source');
+        srcEl.setAttribute('src', previewAudioObjectUrl);
+        srcEl.setAttribute('type', file.type || 'audio/mp4');
+        audioEl.load();
+        tryPlayAudio();
+        showToast('Preview lagu baru diputar ♪');
+      });
+
+      document.getElementById('ed-add-photo-btn').addEventListener('click', () => {
+        config.photos.push({
+          src: 'foto1-kue.jpg',
+          caption: 'Kapsyen baru kamu di sini ✨',
+          date: 'Memory Baru',
+          fit: 'cover',
+          sticker: '🌟',
+          tilt: (Math.random() > 0.5 ? 1 : -1) * (2 + Math.round(Math.random() * 2))
+        });
+        renderPhotoEditor();
+        renderAll(false);
+      });
+
+      document.getElementById('ed-add-wish-btn').addEventListener('click', () => {
+        config.surprise.wishes.push('Doa atau lelucon manis barumu di sini ✨');
+        renderWishesEditor();
+      });
+
+      // Buka/tutup drawer & tab
+      document.getElementById('open-edit-btn').addEventListener('click', () => {
+        populateEditor();
+        editOverlay.classList.add('is-open');
+      });
+
+      document.getElementById('close-edit-btn').addEventListener('click', () => {
+        editOverlay.classList.remove('is-open');
+      });
+
+      editOverlay.addEventListener('click', (e) => {
+        if (e.target === editOverlay) editOverlay.classList.remove('is-open');
+      });
+
+      document.querySelectorAll('.edit-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.edit-tab').forEach((t) => t.classList.remove('is-active'));
+          document.querySelectorAll('.edit-panel').forEach((p) => p.classList.remove('is-active'));
+          tab.classList.add('is-active');
+          document.getElementById(tab.dataset.tab).classList.add('is-active');
+        });
+      });
+
+      // Simpan ke localStorage browser
+      document.getElementById('ed-save-btn').addEventListener('click', () => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+          showToast('Tersimpan di browser ini! 💾');
+        } catch {
+          showToast('Memori penuh — coba pakai tombol Unduh HTML Baru');
+        }
+      });
+
+      // Unduh file index.html baru dengan semua editan sudah menyatu
+      document.getElementById('ed-export-btn').addEventListener('click', () => {
+        const safeJson = JSON.stringify(config, null, 2).replace(/<\/script/gi, '<\\/script');
+        const regex = /(<script id="birthday-config" type="application\/json">)[\s\S]*?(<\/script>)/;
+        const exported = RAW_PAGE_HTML.replace(regex, (_, openTag, closeTag) => `${openTag}\n${safeJson}\n  ${closeTag}`);
+        const blob = new Blob([exported], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('File index.html baru siap dipakai! 🎉');
+      });
+
+      // Reset ke pengaturan bawaan file
+      document.getElementById('ed-reset-btn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        if (previewAudioObjectUrl) {
+          URL.revokeObjectURL(previewAudioObjectUrl);
+          previewAudioObjectUrl = null;
+        }
+        config = deepClone(readEmbeddedConfig());
+        wishIndex = 0;
+        wishOpenedOnce = false;
+        extraWishCard.classList.remove('is-visible');
+        renderAll(true);
+        populateEditor();
+        showToast('Dikembalikan ke pengaturan awal ↺');
+      });
+
+      // Jalankan render pertama kali
+      renderAll(true);
+    })();
+  </script>
+</body>
+</html>
